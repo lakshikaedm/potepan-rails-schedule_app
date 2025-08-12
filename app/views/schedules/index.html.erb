@@ -1,0 +1,57 @@
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>予定一覧</h3>
+
+  <%= link_to '⊕ 新規追加', new_schedule_path, class: 'btn btn-primary' %>
+</div>
+
+
+<table class="table table-dark table-bordered border-white">
+  <thead>
+    <tr>
+      <th scope="col" class="text-center">ID</th>
+      <th scope="col" class="text-center">タイトル</th>
+      <th scope="col" class="text-center">開始日</th>
+      <th scope="col" class="text-center">終了日</th>
+      <th scope="col" class="text-center">終日</th>
+      <th scope="col" class="text-center">更新時間</th>
+      <th scope="col" colspan="3" class="text-center">アクション</th>
+    </tr>
+  </thead>
+
+  <tbody class="table-group-divider">
+    <% @schedules.each do |schedule| %>
+      <tr>
+        <td class="text-center"><%= schedule.id %></td>
+        <td class="text-center"><%= schedule.title %></td>
+        <td class="text-center"><%= schedule.start_date.strftime('%Y/%m/%d') if schedule.start_date %></td>
+        <td class="text-center"><%= schedule.end_date.strftime('%Y/%m/%d') if schedule.end_date %></td>
+        <td class="text-center"><%= schedule.all_day ? '⭕️' : '' %></td>
+        <td class="text-center"><%= schedule.updated_at.to_s(:datetime_jp) %></td>
+        <td class="text-center"><%= link_to '詳細', schedule  %></td>
+        <td class="text-center"><%= link_to '編集', edit_schedule_path(schedule), class: "link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" %></td>
+        <td class="text-center">
+          <%= link_to '#', class: 'delete-link link-danger link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover', data: { schedule_title: schedule.title, schedule_path: schedule_path(schedule) } do %>
+            削除
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <p>予定合計: <%= @schedules.count %> 件</p>
+  <p>本日の日付 <%= Date.today.strftime('%Y/%m/%d') %></p>
+</div>
+<div id="delete-modal" class="">
+  <div>
+    <p id="modal-message"></p>
+    <button id="confirm-delete" type="button" class="btn btn-danger">削除する</button>
+    <button id="cancel-delete" type="button" class="btn btn-primary">キャンセル</button>
+  </div>
+</div>
+<%= form_with url: '', method: :delete, id: 'delete-form', style: 'display:none;' do |f| %>
+<% end %>
+

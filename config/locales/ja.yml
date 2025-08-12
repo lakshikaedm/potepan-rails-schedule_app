@@ -1,0 +1,17 @@
+ja:
+  activerecord:
+    models:
+      schedule: スケジュール
+    attributes:
+      schedule:
+        title: タイトル
+        start_date: 開始日
+        end_date: 終了日
+        note: メモ
+
+  notices:
+    schedule:
+      created: "スケジュールを作成しました。"
+      updated: "スケジュールを更新しました。"
+      destroyed: "スケジュールを削除しました。"
+
