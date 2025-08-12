@@ -6,11 +6,42 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= stylesheet_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="bg-dark text-light">
+    <header class="app-header text-center py-3 mb-3">
+      スケジュール管理アプリ
+    </header>
+    <% flash.each do |key, message| %>
+      <% alert_class =
+        case key.to_sym
+        when :notice
+          if message.include?("作成")
+            "alert-success"
+          elsif message.include?("更新")
+            "alert-warning"
+          elsif message.include?("削除")
+            "alert-danger"
+          else
+            "alert-primary"
+          end
+        when :alert
+          "alert-danger"
+        else
+          "alert-secondary"
+        end # case
+      %>
+
+      <div class="d-flex justify-content-center" style="z-index: 1055;">
+        <div class="alert <%= alert_class %> text-center py-2 shadow" role="alert">
+          <%= message %>
+        </div>
+      </div>
+    <% end %>
+    <div class="container">
+      <%= yield %>
+    </div>
   </body>
 </html>
